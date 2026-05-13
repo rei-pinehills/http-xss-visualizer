@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>HTTP + XSS Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="container">
+        <h1>🌐 HTTP + XSS Visualizer</h1>
+        <p class="subtitle">How XSS exploits the HTTP request/response cycle</p>
+
+        <div id="steps">
+            <div class="step" id="step-1" onclick="showStep(1)">
+                <div class="step-num">1</div>
+                <div class="step-label">Request</div>
+            </div>
+            <div class="step-arrow">-></div>
+            <div class="step" id="step-2" onclick="showStep(2)">
+                <div class="step-num">2</div>
+                <div class="step-label">Server</div>
+            </div>
+            <div class="step-arrow">-></div>
+            <div class="step" id="step-3" onclick="showStep(3)">
+                <div class="step-num">3</div>
+                <div class="step-label">Response</div>
+            </div>
+            <div class="step-arrow">-></div>
+            <div class="step" id="step-4" onclick="showStep(4)">
+                <div class="step-num">4</div>
+                <div class="step-label">Browser</div>
+            </div>
+        </div>
+        <div id="safe-toggle">
+            <label>
+                <input type="checkbox" id="safe-mode" onchange="showStep(currentStep)">🛡️ Safe mode (input sanitized)
+            </label>
+        </div>
+        <div id="result-area" class="hidden">
+            <div id="result-box"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
